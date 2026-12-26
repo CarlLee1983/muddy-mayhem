@@ -1,0 +1,75 @@
+.meadow {
+  position: absolute;
+  bottom: 5%;
+  left: 37%;
+  width: 26%;
+  height: 10%;
+  pointer-events: none;
+  --pig-size: clamp(40px, 7vh, 72px);
+}
+.meadow button {
+  border: 0;
+  box-shadow: none;
+  background: none;
+  position: absolute;
+  padding: 0;
+  bottom: 0;
+  pointer-events: auto;
+  transition: left 4.9s linear;
+}
+.meadow .go-left {
+  left: 0;
+}
+.meadow .go-right {
+  left: calc(100% - var(--pig-size));
+  transform: scaleX(-1);
+}
+.meadow .happy:before {
+  position: absolute;
+  content: '♥';
+  top: -14px;
+  left: 40%;
+  font-size: 22px;
+  color: #e4466f;
+  text-shadow: 0 1px 1px #fff;
+}
+.meadow .little-pig:after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  background: #533d244d;
+  width: 80%;
+  height: 10%;
+  border-radius: 100%;
+  z-index: -1;
+}
+@media (max-aspect-ratio: 1/1) {
+  .meadow {
+    width: 53%;
+    left: 33%;
+    bottom: 3%;
+  }
+}
+@media (max-height: 540px) {
+  .meadow {
+    display: none;
+  }
+}
+.offline {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  border: 1px solid #ffffff80;
+  background: #21452dc9;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.offline svg {
+  width: 15px;
+  height: 15px;
+}

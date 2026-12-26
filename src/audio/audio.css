@@ -1,0 +1,28 @@
+.audio-settings {
+  display: grid;
+  gap: 14px;
+  margin-block: 12px 20px;
+}
+.audio-settings > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 4ch;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.audio-settings input[type='range'] {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 36px;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+  accent-color: #237f73;
+  cursor: pointer;
+}
+.audio-settings button[aria-pressed='true'] {
+  background: #d8e2ee;
+  color: #56627a;
+}

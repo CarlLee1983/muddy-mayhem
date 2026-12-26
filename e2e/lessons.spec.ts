@@ -1,0 +1,36 @@
+import { test, expect } from '@playwright/test'
+
+test('豬博士教學可跳過、重玩，練習攻防與公共事件後建立對局', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const button = (name: string) =>
+    page.getByRole('button', { name, exact: true })
+  const press = (name: string) => button(name).click()
+  await press('遊戲教學')
+  await expect(button('跳過教學')).toBeVisible()
+  await press('泥巴浴')
+  await expect(button('對手小豬')).toBeDisabled()
+  await press('自家小豬 1')
+  await press('跳過教學')
+  await press('遊戲教學')
+  await press('泥巴浴')
+  await press('自家小豬 1')
+  await expect(button('自家小豬 1')).toContainText('1 / 2')
+  await press('高壓水槍')
+  await press('對手小豬')
+  await expect(button('對手小豬')).toContainText('0 / 2')
+  await press('小豬雨傘')
+  await press('自家小豬 1')
+  await press('午後雷陣雨')
+  await expect(button('自家小豬 1')).toContainText('1 / 2')
+  await expect(button('自家小豬 2')).toContainText('0 / 2')
+  await press('泥巴飛濺')
+  await press('自家小豬 1')
+  await press('自家小豬 2')
+  await press('泥巴浴')
+  await press('自家小豬 2')
+  await expect(page.getByText('練習成功！')).toBeVisible()
+  await press('開始遊戲')
+  await expect(button('開始對局')).toBeVisible()
+})

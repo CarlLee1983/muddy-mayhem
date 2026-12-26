@@ -1,0 +1,73 @@
+export const cards = [
+  { category: '泥巴', name: '泥巴浴', count: 20, text: '自家一隻 +1' },
+  { category: '泥巴', name: '超級泥巴浴', count: 6, text: '自家一隻 +2' },
+  {
+    category: '泥巴',
+    name: '泥巴飛濺',
+    count: 6,
+    text: '自家兩隻不同的小豬各 +1',
+  },
+  {
+    category: '泥巴',
+    name: '偷偷打滾',
+    count: 8,
+    text: '自家一隻 +1，額外抽一張',
+  },
+  { category: '清洗', name: '小水桶', count: 10, text: '對手一隻 −1' },
+  { category: '清洗', name: '高壓水槍', count: 4, text: '對手一隻 −2' },
+  { category: '清洗', name: '灑水器', count: 3, text: '同一對手的兩隻各 −1' },
+  {
+    category: '清洗',
+    name: '泡泡浴',
+    count: 3,
+    text: '先移除對手一隻小豬的防禦，再使其 −1',
+  },
+  { category: '防禦', name: '防水斗篷', count: 8, text: '抵擋一次清洗後消失' },
+  { category: '防禦', name: '小豬雨傘', count: 4, text: '持續抵擋降雨事件' },
+  { category: '防禦', name: '堅固豬舍', count: 4, text: '抵擋兩次清洗後損壞' },
+  {
+    category: '防禦',
+    name: '彈跳護盾',
+    count: 2,
+    text: '抵擋一次清洗並反彈給攻擊者',
+  },
+  {
+    category: '搗蛋',
+    name: '工具小偷',
+    count: 4,
+    text: '偷走對手一件防禦裝備，裝到自家小豬身上',
+  },
+  {
+    category: '搗蛋',
+    name: '小型龍捲風',
+    count: 4,
+    text: '摧毀一件防禦裝備，額外抽一張',
+  },
+  {
+    category: '搗蛋',
+    name: '調皮狐狸',
+    count: 4,
+    text: '隨機偷取對手一張手牌',
+  },
+  {
+    category: '特殊',
+    name: '泥巴交換',
+    count: 1,
+    text: '交換自家與對手各一隻小豬的泥巴值',
+  },
+  {
+    category: '特殊',
+    name: '雙倍快樂',
+    count: 4,
+    text: '本回合接著打出一或兩張普通泥巴浴',
+  },
+  { category: '特殊', name: '幸運寶箱', count: 5, text: '抽三張，再棄一張' },
+]
+export const events = [
+  { name: '午後雷陣雨', text: '所有未受保護的小豬 −1' },
+  { name: '泥漿洪水', text: '所有小豬 +1' },
+  { name: '烈日當空', text: '下一輪所有清洗效果降低一級' },
+  { name: '農場嘉年華', text: '每人額外抽一張牌' },
+  { name: '暴風來襲', text: '每人隨機失去一件防禦裝備' },
+  { name: '香蕉皮危機', text: '下一輪出牌順序反轉' },
+]

@@ -1,0 +1,103 @@
+.art {
+  position: relative;
+  isolation: isolate;
+}
+.art:has(.atlas) {
+  container-type: size;
+}
+.atlas {
+  position: absolute;
+
+  width: max(106cqw, 106cqh);
+  height: max(106cqw, 106cqh);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+}
+.art .atlas img {
+  position: absolute;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+}
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: center;
+}
+.badges span {
+  font-size: 10px;
+  color: var(--tier);
+  letter-spacing: -1px;
+}
+[data-rarity='普通'] {
+  --tier: #72859b;
+  --paper: #f7f9ee;
+}
+[data-rarity='稀有'] {
+  --tier: #237cd0;
+  --paper: #e1f4ff;
+}
+[data-rarity='史詩'] {
+  --tier: #9b49d2;
+  --paper: #f3e2ff;
+}
+[data-rarity='傳說'] {
+  --tier: #c57a05;
+  --paper: #fff0b7;
+}
+[data-rarity='事件'] {
+  --tier: #118a7c;
+  --paper: #e5ffeb;
+}
+.card[data-rarity],
+.catalog .entry[data-rarity],
+.preview[data-rarity] {
+  border-color: var(--tier);
+  background: linear-gradient(140deg, #fff, var(--paper) 40%, var(--paper));
+  box-shadow:
+    inset 0 0 0 2px white,
+    inset 0 0 0 3px color-mix(in srgb, var(--tier) 55%, white),
+    0 3px var(--tier),
+    0 5px 4px #29376133;
+}
+.entry .badges {
+  font-size: 13px;
+}
+.entry .badges svg {
+  width: 16px;
+}
+.card.picked {
+  outline: 3px solid #ffb70c;
+}
+.card:not(.picked):hover {
+  transform: translateY(-3px);
+}
+.card {
+  transition: transform 0.16s;
+}
+.preview {
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+.preview .art {
+  max-height: 55dvh;
+  max-width: 55dvh;
+  margin: 10px auto;
+}
+.preview p {
+  margin-top: 7px;
+}
+.card .art {
+  height: clamp(52px, 10vh, 105px);
+}
+@media (max-width: 700px) {
+  .card .art {
+    height: clamp(44px, 7vh, 74px);
+  }
+  .card:has(.badges) .badges {
+    display: none;
+  }
+}
