@@ -1,0 +1,10 @@
+{
+  "name": "泥巴大作戰 ｜ Muddy Mayhem",
+  "short_name": "泥巴大作戰",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffe29c",
+  "theme_color": "#ffe29c",
+  "icons": [{ "src": "./art/pink.png", "sizes": "1254x1254", "type": "image/png" }]
+}
